@@ -1,88 +1,139 @@
-# URJASETU
+# URJASETU ⚡
+### AI-Based Fair Power Allocation and Intelligent Load Shedding for Rural Electricity Distribution
 
-AI-Based Fair Power Allocation and Intelligent Load Shedding for Rural Electricity Distribution.
+UrjaSetu (Bridge of Energy) is an optimization-based decision-support system designed to ensure fair electricity distribution during power shortages. It uses mathematical optimization (LP/MILP) with the HiGHS solver to prioritize critical infrastructure, minimize unequal power interruptions, and generate transparent feeder-wise allocation recommendations.
 
-## Overview
-UrjaSetu ("Bridge of Energy") is an optimization-based decision-support system designed to manage rural power distribution shortages with mathematical fairness and guaranteed critical infrastructure protection. 
+## Key Features
 
-During droughts (such as El Niño conditions) that constrain hydroelectric generation, conventional distribution operators often resort to manual or fixed rotational load shedding. These conventional methods inadvertently disconnect hospitals, drinking water lift pumping stations, and repeatedly penalize the same vulnerable villages. 
-
-UrjaSetu replaces arbitrary rotation with **multi-objective mathematical linear programming (HiGHS / MILP)** to balance:
-1. **Critical Service Protection**: Unconditional priority and minimum essential power constraints for rural healthcare clinics and drinking water lift pumps.
-2. **Anti-Starvation Fairness**: Incorporating cumulative historical outage duration and interruption frequencies to prevent regional load shedding inequity.
-3. **Transparent Explainability**: Clear, auditable decision justifications for every feeder allocation.
-
----
+- **Fair Power Allocation:** Distributes available electricity based on feeder demand and priority.
+- **Critical Infrastructure Protection:** Prioritizes rural hospitals and drinking water pumping stations.
+- **Anti-Starvation Mechanism:** Considers historical outage durations and interruption frequency.
+- **Intelligent Load Shedding:** Generates optimized allocation recommendations during electricity shortages.
+- **Explainable Decisions:** Provides transparent allocation results and optimization details.
+- **Historical Monitoring:** Maintains feeder and outage information for comparison and analysis.
+- **Operator Dashboard:** Provides a centralized interface for monitoring and managing allocations.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A["Feeder Data Sources<br/>Smart Meters / SCADA / CSV Simulator"]
-    B["Weather and Supply Data<br/>Available MW / Drought Indicators"]
+    A["Smart Meters / SCADA / CSV Data"]
+    B["Weather & Supply Information"]
     C["Historical Outage Records"]
 
-    A --> D["FastAPI Ingestion & Validation"]
+    A --> D["FastAPI Backend"]
     B --> D
-    C --> E["Database & History Service"]
+    C --> E["Database"]
 
-    subgraph Backend["Backend - Python FastAPI & HiGHS Solver"]
-        D --> F["Demand & Supply Analysis"]
-        E --> G["Optimization Engine"]
-        F --> G
-        G --> H["Constraint & Safety Validator"]
-        H --> I["Recommendation & Audit Service"]
-    end
+    D --> F["Demand & Supply Analysis"]
+    E --> G["Historical Fairness Analysis"]
 
-    subgraph Database["Database - SQLite / MySQL"]
-        M[("Feeders & Villages")]
-        N[("Demand & Supply Readings")]
-        O[("Outage History")]
-        P[("Allocations & Audit Logs")]
-    end
+    F --> H["HiGHS Optimization Engine"]
+    G --> H
 
-    E <--> M
-    E <--> N
-    E <--> O
-    I --> P
+    H --> I["Constraint Validation"]
+    I --> J["Allocation Recommendations"]
+    J --> K["REST API"]
+    K --> L["React Operator Dashboard"]
 
-    I --> Q["REST API"]
-    Q --> R["React Operator Dashboard"]
+    J --> E
 ```
 
----
+## Optimization Workflow
 
-## Tech Stack
-- **Frontend**: React.js, Vite, Vanilla CSS, Lucide Icons
-- **Backend**: Python 3.11, FastAPI, Uvicorn, Pydantic
-- **Optimization**: SciPy HiGHS (Linear Programming / MILP)
-- **Database**: SQLite (built-in default) / MySQL (supported)
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Collect Feeder Demand & Available Supply"]
+    B --> C["Retrieve Historical Outage Data"]
+    C --> D["Identify Critical Infrastructure"]
+    D --> E["Calculate Allocation Constraints"]
+    E --> F["Execute HiGHS Optimization"]
+    F --> G{"Optimal Solution Found?"}
+    G -->|Yes| H["Validate Allocation"]
+    G -->|No| I["Report Infeasible / Solver Status"]
+    H --> J["Generate Feeder-wise Recommendations"]
+    J --> K["Display Results on Dashboard"]
+    I --> K
+    K --> L(["End"])
+```
 
----
+## Technology Stack
 
-## Quickstart
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite, Vanilla CSS |
+| Backend | Python 3.11, FastAPI |
+| API Server | Uvicorn |
+| Validation | Pydantic |
+| Optimization | SciPy HiGHS (LP/MILP) |
+| Database | SQLite / MySQL |
+| Icons | Lucide Icons |
 
-### 1. Prerequisites
+## Optimization Approach
+
+UrjaSetu uses Linear Programming and Mixed-Integer Linear Programming to determine feeder-wise electricity allocation.
+
+The optimization considers:
+
+- Available electricity supply.
+- Individual feeder demand.
+- Critical infrastructure requirements.
+- Historical outage duration.
+- Previous interruption frequency.
+
+The objective is to minimize unmet demand and historical allocation inequality while respecting available supply and critical infrastructure constraints.
+
+## Installation & Setup
+
+### Prerequisites
 - Python 3.10+
 - Node.js 18+
+- npm
 
-### 2. Backend Setup
+### Backend
+
 ```bash
 cd backend
 pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-API Documentation will be available at `http://127.0.0.1:8000/docs`.
 
-### 3. Frontend Setup
+Backend API documentation: http://127.0.0.1:8000/docs
+
+### Frontend
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Dashboard will be available at `http://127.0.0.1:5173/`.
 
-### 4. Running Tests
+Dashboard: http://127.0.0.1:5173/
+
+## Testing
+
+Run the available API tests using the project's test suite:
+
 ```bash
 python -c "import sys; from pathlib import Path; sys.path.insert(0, 'backend'); from tests.test_api import test_health_check, test_list_feeders, test_supply_summary, test_run_optimization, test_compare_optimization, test_outage_history; test_health_check(); test_list_feeders(); test_supply_summary(); test_run_optimization(); test_compare_optimization(); test_outage_history(); print('ALL API TESTS PASSED!')"
 ```
+
+## Future Scope
+
+- Machine learning-based electricity demand forecasting.
+- Real-time SCADA integration.
+- Renewable energy and battery storage integration.
+- GIS-based feeder visualization.
+- Advanced fairness optimization.
+- Digital twin-based distribution simulation.
+
+## Project Vision
+
+**Electricity shortages may be unavoidable, but unfair electricity distribution should not be.**
+
+UrjaSetu aims to make rural electricity distribution more equitable, transparent, and reliable through intelligent mathematical optimization.
+
+---
+
+**Project:** URJASETU  
+**Domain:** Artificial Intelligence / Optimization / Smart Energy Distribution
