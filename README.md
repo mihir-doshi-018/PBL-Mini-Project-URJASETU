@@ -1,4 +1,4 @@
-# URJASETU ⚡
+# URJASETU 
 ### AI-Based Fair Power Allocation and Intelligent Load Shedding for Rural Electricity Distribution
 
 UrjaSetu (Bridge of Energy) is an optimization-based decision-support system designed to ensure fair electricity distribution during power shortages. It uses mathematical optimization (LP/MILP) with the HiGHS solver to prioritize critical infrastructure, minimize unequal power interruptions, and generate transparent feeder-wise allocation recommendations.
