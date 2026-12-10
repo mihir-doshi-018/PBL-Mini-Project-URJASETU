@@ -1,0 +1,122 @@
+[
+  {
+    "village_id": "VIL_01",
+    "name": "Kalyanpur",
+    "district": "Vidarbha East",
+    "population": 5200,
+    "has_primary_health_center": 1,
+    "has_water_treatment": 1
+  },
+  {
+    "village_id": "VIL_02",
+    "name": "Rampur",
+    "district": "Vidarbha East",
+    "population": 3400,
+    "has_primary_health_center": 1,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_03",
+    "name": "Shantipur",
+    "district": "Vidarbha Central",
+    "population": 4800,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 1
+  },
+  {
+    "village_id": "VIL_04",
+    "name": "Devgarh",
+    "district": "Vidarbha Central",
+    "population": 2900,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_05",
+    "name": "Sundarpur",
+    "district": "Vidarbha North",
+    "population": 3800,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_06",
+    "name": "Bhimtal",
+    "district": "Vidarbha North",
+    "population": 4100,
+    "has_primary_health_center": 1,
+    "has_water_treatment": 1
+  },
+  {
+    "village_id": "VIL_07",
+    "name": "Shivpuri",
+    "district": "Vidarbha West",
+    "population": 3100,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_08",
+    "name": "Gopalganj",
+    "district": "Vidarbha West",
+    "population": 2600,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 1
+  },
+  {
+    "village_id": "VIL_09",
+    "name": "Anandnagar",
+    "district": "Vidarbha South",
+    "population": 4600,
+    "has_primary_health_center": 1,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_10",
+    "name": "Pratapgarh",
+    "district": "Vidarbha South",
+    "population": 3300,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_11",
+    "name": "Haripur",
+    "district": "Vidarbha East",
+    "population": 2200,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_12",
+    "name": "Mohanpur",
+    "district": "Vidarbha Central",
+    "population": 3700,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_13",
+    "name": "Rajgarh",
+    "district": "Vidarbha North",
+    "population": 4900,
+    "has_primary_health_center": 1,
+    "has_water_treatment": 1
+  },
+  {
+    "village_id": "VIL_14",
+    "name": "Fatehpur",
+    "district": "Vidarbha West",
+    "population": 2800,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 0
+  },
+  {
+    "village_id": "VIL_15",
+    "name": "Chandpur",
+    "district": "Vidarbha South",
+    "population": 3500,
+    "has_primary_health_center": 0,
+    "has_water_treatment": 1
+  }
+]
